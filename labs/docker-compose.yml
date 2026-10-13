@@ -1,0 +1,5 @@
+services:
+  vampi:
+    image: erev0s/vampi:latest
+    ports:
+      - "127.0.0.1:5000:5000"   # bound to localhost only
