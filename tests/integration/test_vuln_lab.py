@@ -18,6 +18,9 @@ for _candidate in ("vuln-lab", "vuln_lab"):
         break
 else:
     raise ModuleNotFoundError("Could not find the vuln lab app entrypoint")
+# vuln-lab folder ke naam me hyphen hai, isliye path manually jodte hain
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "labs" / "vuln-lab"))
+from main import app  # noqa: E402
 
 client = TestClient(app, raise_server_exceptions=False)
 ALICE = {"Authorization": "Bearer tok-1"}
