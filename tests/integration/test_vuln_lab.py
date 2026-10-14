@@ -1,8 +1,23 @@
+import importlib.util
 import pathlib
 import sys
 
 from fastapi.testclient import TestClient
 
+# vuln-lab folder mein hyphen ho sakta hai, isliye main.py ko direct load karna reliable hai.
+_lab_root = pathlib.Path(__file__).resolve().parents[2] / "labs"
+for _candidate in ("vuln-lab", "vuln_lab"):
+    _main_path = _lab_root / _candidate / "main.py"
+    if _main_path.exists():
+        _spec = importlib.util.spec_from_file_location("vuln_lab_main", _main_path)
+        _module = importlib.util.module_from_spec(_spec)
+        assert _spec is not None and _spec.loader is not None
+        sys.modules[_spec.name] = _module
+        _spec.loader.exec_module(_module)
+        app = _module.app
+        break
+else:
+    raise ModuleNotFoundError("Could not find the vuln lab app entrypoint")
 # vuln-lab folder ke naam me hyphen hai, isliye path manually jodte hain
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "labs" / "vuln-lab"))
 from main import app  # noqa: E402
