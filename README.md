@@ -1,6 +1,5 @@
 # API Security Testing & Intelligent Fuzzing Framework
 
-MINOR PROJECT — B.Tech VII Semester, Specialization: Cyber Security, Department of Computer Science & Engineering, Poornima University, Jaipur.
 
 This repository contains a complete, runnable framework that:
 
@@ -36,7 +35,6 @@ The hosted console publishes four project-owned environments ready for scanning 
 | Document | Purpose |
 |---|---|
 | [USER_GUIDE.md](USER_GUIDE.md) | Five-minute walkthrough and result interpretation |
-| [TEAM_GUIDE.md](TEAM_GUIDE.md) | Ownership, synopsis mapping and maintenance |
 | [PROJECT_INDEX.md](PROJECT_INDEX.md) | Framework-local index of docs, hosted flow and evidence |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hosted architecture and redeployment |
 | [API_REFERENCE.md](API_REFERENCE.md) | Hosted, CLI and dashboard contracts |
@@ -44,23 +42,8 @@ The hosted console publishes four project-owned environments ready for scanning 
 | [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) | Health checks, incidents and evidence refresh |
 | [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) | Evidence-to-claim mapping |
 | [RELEASE_NOTES.md](RELEASE_NOTES.md) | Final release summary |
-| [LaTeX / Overleaf source](../latex/README.md) | Optional PDF export path for the report and slides |
-| [LaTeX archive](../LaTeX_Overleaf_Source.zip) | Uploadable Overleaf project |
 
-Parent folder index: [PROJECT_INDEX.md](../PROJECT_INDEX.md). The canonical submission files `Final_Report.docx` and `Presentation.pptx`, the `latex/` source folder and the Overleaf archive live in that parent folder.
-
----
-
-## Team
-
-| Member | Roll No. | Contribution |
-|---|---|---|
-| Sachin Singh Tanwar | 2023/15588 | Integration, CLI, auth, safety; abstract, conclusion, proofread |
-| Yash Agarwal | 2023/13763 | Parser, model, baselines, mutations; introduction, literature |
-| Ashwani Kanwadiya | 2023/15362 | Fuzzing, executor, analyzer, lab; design, methodology |
-| Vikash Sharma | 2023/15880 | Database, reports, dashboard, tests; results, presentation |
-
-Guide: Ms. Himani Rajpurohit, Associate Professor, Department of Computer Science & Engineering, Poornima University, Jaipur.
+Project index: [PROJECT_INDEX.md](PROJECT_INDEX.md).
 
 ---
 
@@ -140,9 +123,6 @@ python -m pytest -q
 | `python -m app.cli export ...` | Export masked findings and a SHA-256 manifest |
 | `python docs/generate_figures.py` | Regenerate diagrams in `docs/figures/` |
 | `python docs/generate_public_dashboard.py` | Regenerate `public_dashboard/` |
-| `python docs/generate_report.py` | Regenerate `Final_Report.docx` in the parent folder |
-| `python docs/generate_presentation.py` | Regenerate `Presentation.pptx` in the parent folder |
-| `python docs/generate_latex.py` | Regenerate `latex/` and `LaTeX_Overleaf_Source.zip` from the Office files |
 | `python evidence/refresh_evidence_json.py` | Refresh all metrics JSON files from scan databases |
 
 ---
@@ -179,7 +159,6 @@ api-fuzz-framework/
 ```
 
 The parent folder also contains the canonical Office deliverables, `PROJECT_INDEX.md`,
-`latex/` and `LaTeX_Overleaf_Source.zip`.
 
 ---
 
@@ -204,8 +183,8 @@ The parent folder also contains the canonical Office deliverables, `PROJECT_INDE
 
 The submitted `evidence/` folder contains real outputs from executed scans:
 
-- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` — full-budget scans
-- `early_*.db` — 30-request constrained-budget scans
+- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` â€” full-budget scans
+- `early_*.db` â€” 30-request constrained-budget scans
 - `metrics_*.json`, `mode_comparison.json`, `early_mode_comparison.json`
 - `security_report.html`, `dashboard.png`, `html_report.png`
 - `pytest.log`, `scan_*.log`, `audit_*.jsonl`
