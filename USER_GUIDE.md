@@ -1,4 +1,4 @@
-# User Guide — API Security Testing & Intelligent Fuzzing Framework
+# User Guide Ã¢â‚¬â€ API Security Testing & Intelligent Fuzzing Framework
 
 **Document version:** 1.0.0  
 **Audience:** evaluators, operators, students and reviewers  
@@ -39,7 +39,7 @@ The console publishes four project-owned environments that can be scanned immedi
    - `Severity` and `Confidence` help prioritization; they are **not** proof of exploitation.
    - `Review state` is always `needs_review`.
 7. In **Live evidence**, use the **Scan** selector to view one scan at a time (latest scan is selected by default). Auto-refresh runs every five seconds; use **Refresh now** immediately after a scan. Confirm the run and its findings persisted.
-8. Repeat steps 4–7 for another environment. The dashboard follows the latest scan; use its **Scan** selector to revisit any earlier run.
+8. Repeat steps 4Ã¢â‚¬â€œ7 for another environment. The dashboard follows the latest scan; use its **Scan** selector to revisit any earlier run.
 
 The managed path needs no local process, tunnel, VPN or laptop-hosted port. Advanced self-hosting remains optional: expand **Advanced** in the console and follow [`SELF_HOSTED_RANGE_SETUP.md`](SELF_HOSTED_RANGE_SETUP.md) and the **Setup** page for Docker, HTTPS tunnel and DNS proof steps.
 
@@ -100,10 +100,10 @@ The console injects controlled identities only for authorized scenarios in the m
 
 Useful read-only checks:
 
-- `GET /health` — liveness
-- `GET /openapi.json` — specification
-- `GET /config` — deliberately exposed configuration observation
-- `GET /v0/debug` — undocumented endpoint illustrating a known false-negative class
+- `GET /health` Ã¢â‚¬â€ liveness
+- `GET /openapi.json` Ã¢â‚¬â€ specification
+- `GET /config` Ã¢â‚¬â€ deliberately exposed configuration observation
+- `GET /v0/debug` Ã¢â‚¬â€ undocumented endpoint illustrating a known false-negative class
 
 ---
 
@@ -137,7 +137,7 @@ The dashboard reads the console's `/live-data` endpoint. Every displayed value c
 
 ## 9. Relationship to the report
 
-`Final_Report.docx` follows the synopsis chapter structure and explains architecture, methodology, evidence and limitations. `Presentation.pptx` is the evaluation deck. This guide is the operational companion for anyone who needs to run and interpret the system.
+This guide is the operational companion for anyone who needs to run and interpret the system.
 
 ---
 

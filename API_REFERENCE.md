@@ -1,4 +1,4 @@
-# API Reference — API Security Testing & Intelligent Fuzzing Framework
+# API Reference â€” API Security Testing & Intelligent Fuzzing Framework
 
 **Document version:** 1.0.0  
 **Hosted console service version:** 2.0.0  
@@ -105,10 +105,10 @@ Registers a pending target. Request fields:
 
 | Field | Type | Constraint | Meaning |
 |---|---|---|---|
-| `label` | string | 2–80 characters | Operator-facing target name |
+| `label` | string | 2â€“80 characters | Operator-facing target name |
 | `base_url` | string | bare http(s) origin | Host and port to register; no path, query or credentials |
 | `proof_method` | string | `well-known` or `dns` | Ownership challenge method |
-| `authorization_note` | string | 10–300 characters | Operator's authorization basis |
+| `authorization_note` | string | 10â€“300 characters | Operator's authorization basis |
 | `catalog_id` | string or null | optional catalog id | Advanced self-host path only |
 
 For `well-known`, publish the one-time value at `/.well-known/api-fuzz-ownership.txt` on the registered origin. For `dns`, publish it in a TXT record named `_api-fuzz.<host>`.
@@ -141,7 +141,7 @@ Request body:
 |---|---|---|---|
 | `target_id` | string | managed or registered target id | Target to scan; defaults to `ref-primary` |
 | `mode` | string | `random`, `spec-aware`, `feedback-driven` | Case-selection strategy |
-| `budget` | integer | 1–30 | Maximum generated requests |
+| `budget` | integer | 1â€“30 | Maximum generated requests |
 
 Response fields:
 
@@ -250,4 +250,3 @@ The canonical evidence files are:
 - `evidence/feedback_driven.db`
 - `evidence/export/manifest.json`
 
-`Final_Report.docx`, `Presentation.pptx` and the public dashboard are generated from these files. They must be regenerated after any scan or evidence change.

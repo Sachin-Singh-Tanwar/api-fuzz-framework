@@ -1,4 +1,4 @@
-# Operations Runbook — API Security Testing & Intelligent Fuzzing Framework
+# Operations Runbook â€” API Security Testing & Intelligent Fuzzing Framework
 
 **Document version:** 1.0.0  
 **Audience:** operator, maintainer, evaluator.
@@ -57,8 +57,6 @@ Refresh derived files:
 python evidence/refresh_evidence_json.py
 python -m app.cli export --db evidence/feedback_driven.db --public-url https://api-fuzz-evidence-dashboard.vercel.app
 python docs/generate_public_dashboard.py
-python docs/generate_report.py
-python docs/generate_presentation.py
 python -m pytest -q 2>&1 | Tee-Object -FilePath evidence/pytest.log
 ```
 
@@ -118,7 +116,7 @@ After a stop, review `SECURITY_AND_ETHICS.md` and rerun the secret-leak check.
 ## 6. Secret-leak check
 
 ```powershell
-$roots = @("evidence", "public_dashboard", "docs", "cloud_lab", "cloud_console", "README.md", "USER_GUIDE.md", "TEAM_GUIDE.md")
+$roots = @("evidence", "public_dashboard", "docs", "cloud_lab", "cloud_console", "README.md", "USER_GUIDE.md", )
 $files = Get-ChildItem $roots -Recurse -File | ForEach-Object FullName
 $unmaskedBearer = 'Bearer\s+(?!\*\*\*REDACTED\*\*\*)[A-Za-z0-9._-]{6,}'
 Select-String -Path $files -Pattern $unmaskedBearer

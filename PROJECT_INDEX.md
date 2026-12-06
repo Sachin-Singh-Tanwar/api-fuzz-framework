@@ -1,4 +1,4 @@
-# Project Index — API Security Testing & Intelligent Fuzzing Framework
+# Project Index â€” API Security Testing & Intelligent Fuzzing Framework
 
 **Project type:** MINOR PROJECT  
 **Institution:** Poornima University, Jaipur  
@@ -7,7 +7,7 @@
 **Team:** Sachin Singh Tanwar, Yash Agarwal, Ashwani Kanwadiya, Vikash Sharma  
 **Guide:** Ms. Himani Rajpurohit, Associate Professor, Department of Computer Science & Engineering, Poornima University, Jaipur
 
-This index covers the framework folder. The parent [PROJECT_INDEX.md](../PROJECT_INDEX.md) indexes the final submission files.
+This index covers the framework folder. The parent [PROJECT_INDEX.md](PROJECT_INDEX.md) indexes the final submission files.
 
 ---
 
@@ -45,7 +45,6 @@ The hosted console and dashboard deployments are `READY` with production aliases
 |---|---|
 | [README.md](README.md) | Setup, commands, folder layout and evidence summary |
 | [USER_GUIDE.md](USER_GUIDE.md) | Five-minute walkthrough and result interpretation |
-| [TEAM_GUIDE.md](TEAM_GUIDE.md) | Ownership, synopsis mapping and maintenance |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hosted architecture and redeployment checks |
 | [API_REFERENCE.md](API_REFERENCE.md) | Hosted, CLI and dashboard contracts |
 | [SECURITY_AND_ETHICS.md](SECURITY_AND_ETHICS.md) | Scope, proof, masking and review controls |
