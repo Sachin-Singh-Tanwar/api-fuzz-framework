@@ -1,6 +1,5 @@
 # API Security Testing & Intelligent Fuzzing Framework
 
-MINOR PROJECT — B.Tech VII Semester, Specialization: Cyber Security, Department of Computer Science & Engineering, Poornima University, Jaipur.
 
 This repository contains a complete, runnable framework that:
 
@@ -36,7 +35,6 @@ The hosted console publishes four project-owned environments ready for scanning 
 | Document | Purpose |
 |---|---|
 | [USER_GUIDE.md](USER_GUIDE.md) | Five-minute walkthrough and result interpretation |
-| [TEAM_GUIDE.md](TEAM_GUIDE.md) | Ownership, synopsis mapping and maintenance |
 | [PROJECT_INDEX.md](PROJECT_INDEX.md) | Framework-local index of docs, hosted flow and evidence |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hosted architecture and redeployment |
 | [API_REFERENCE.md](API_REFERENCE.md) | Hosted, CLI and dashboard contracts |
@@ -48,19 +46,6 @@ The hosted console publishes four project-owned environments ready for scanning 
 | [LaTeX archive](../LaTeX_Overleaf_Source.zip) | Uploadable Overleaf project |
 
 Parent folder index: [PROJECT_INDEX.md](../PROJECT_INDEX.md). The canonical submission files `Final_Report.docx` and `Presentation.pptx`, the `latex/` source folder and the Overleaf archive live in that parent folder.
-
----
-
-## Team
-
-| Member | Roll No. | Contribution |
-|---|---|---|
-| Sachin Singh Tanwar | 2023/15588 | Integration, CLI, auth, safety; abstract, conclusion, proofread |
-| Yash Agarwal | 2023/13763 | Parser, model, baselines, mutations; introduction, literature |
-| Ashwani Kanwadiya | 2023/15362 | Fuzzing, executor, analyzer, lab; design, methodology |
-| Vikash Sharma | 2023/15880 | Database, reports, dashboard, tests; results, presentation |
-
-Guide: Ms. Himani Rajpurohit, Associate Professor, Department of Computer Science & Engineering, Poornima University, Jaipur.
 
 ---
 
@@ -151,31 +136,31 @@ python -m pytest -q
 
 ```text
 api-fuzz-framework/
-├── app/
-│   ├── core/         config, domain, ScopeGuard, masking, audit events
-│   ├── spec/         OpenAPI loader and parser
-│   ├── modeling/     endpoint normalization
-│   ├── generation/   baseline + 9 mutation families
-│   ├── auth/         bearer profiles from environment variables
-│   ├── execution/    HTTPX client, limiter, signatures
-│   ├── fuzzing/      feedback scoring and case ordering
-│   ├── analysis/     rules, shared rulebook and OWASP/CWE classifier
-│   ├── db/           SQLAlchemy models and repositories
-│   ├── reporting/    HTML report, metrics and evidence export
-│   ├── web/          local dashboard
-│   ├── pipeline.py   end-to-end orchestration
-│   └── cli.py        command line entry point
-├── lab/
-│   ├── app.py        intentionally vulnerable local API
-│   ├── BUGS.md       13 planted bugs — ground truth
-│   └── spec.json     generated OpenAPI document
-├── cloud_lab/        hosted reference environment source
-├── cloud_console/    hosted authorization-gated console source
-├── public_dashboard/ static evidence dashboard source
-├── tests/            pytest suite
-├── docs/             diagram/report/deck generators and figures
-├── evidence/         databases, logs, metrics, screenshots and reports
-└── README.md
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ core/         config, domain, ScopeGuard, masking, audit events
+â”‚   â”œâ”€â”€ spec/         OpenAPI loader and parser
+â”‚   â”œâ”€â”€ modeling/     endpoint normalization
+â”‚   â”œâ”€â”€ generation/   baseline + 9 mutation families
+â”‚   â”œâ”€â”€ auth/         bearer profiles from environment variables
+â”‚   â”œâ”€â”€ execution/    HTTPX client, limiter, signatures
+â”‚   â”œâ”€â”€ fuzzing/      feedback scoring and case ordering
+â”‚   â”œâ”€â”€ analysis/     rules, shared rulebook and OWASP/CWE classifier
+â”‚   â”œâ”€â”€ db/           SQLAlchemy models and repositories
+â”‚   â”œâ”€â”€ reporting/    HTML report, metrics and evidence export
+â”‚   â”œâ”€â”€ web/          local dashboard
+â”‚   â”œâ”€â”€ pipeline.py   end-to-end orchestration
+â”‚   â””â”€â”€ cli.py        command line entry point
+â”œâ”€â”€ lab/
+â”‚   â”œâ”€â”€ app.py        intentionally vulnerable local API
+â”‚   â”œâ”€â”€ BUGS.md       13 planted bugs â€” ground truth
+â”‚   â””â”€â”€ spec.json     generated OpenAPI document
+â”œâ”€â”€ cloud_lab/        hosted reference environment source
+â”œâ”€â”€ cloud_console/    hosted authorization-gated console source
+â”œâ”€â”€ public_dashboard/ static evidence dashboard source
+â”œâ”€â”€ tests/            pytest suite
+â”œâ”€â”€ docs/             diagram/report/deck generators and figures
+â”œâ”€â”€ evidence/         databases, logs, metrics, screenshots and reports
+â””â”€â”€ README.md
 ```
 
 The parent folder also contains the canonical Office deliverables, `PROJECT_INDEX.md`,
@@ -204,8 +189,8 @@ The parent folder also contains the canonical Office deliverables, `PROJECT_INDE
 
 The submitted `evidence/` folder contains real outputs from executed scans:
 
-- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` — full-budget scans
-- `early_*.db` — 30-request constrained-budget scans
+- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` â€” full-budget scans
+- `early_*.db` â€” 30-request constrained-budget scans
 - `metrics_*.json`, `mode_comparison.json`, `early_mode_comparison.json`
 - `security_report.html`, `dashboard.png`, `html_report.png`
 - `pytest.log`, `scan_*.log`, `audit_*.jsonl`
