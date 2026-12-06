@@ -1,4 +1,4 @@
-# Release Notes — Version 1.0.0
+# Release Notes - Version 1.0.0
 
 **Project:** API Security Testing & Intelligent Fuzzing Framework  
 **Release type:** final MINOR PROJECT submission  
@@ -69,7 +69,7 @@ Hosted health and scan checks are documented in `DEPLOYMENT.md` and `OPERATIONS_
 
 ## 5. Known limitations
 
-- Undocumented routes are outside a spec-driven generator’s view.
+- Undocumented routes are outside a spec-driven generator's view.
 - Business-rule violations require domain constraints.
 - Complex authentication flows need richer session handling.
 - Deterministic rules produce candidates, not proof of exploitability.

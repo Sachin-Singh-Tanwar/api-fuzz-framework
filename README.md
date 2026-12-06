@@ -183,8 +183,8 @@ The parent folder also contains the canonical Office deliverables, `PROJECT_INDE
 
 The submitted `evidence/` folder contains real outputs from executed scans:
 
-- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` â€” full-budget scans
-- `early_*.db` â€” 30-request constrained-budget scans
+- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` -" full-budget scans
+- `early_*.db` -" 30-request constrained-budget scans
 - `metrics_*.json`, `mode_comparison.json`, `early_mode_comparison.json`
 - `security_report.html`, `dashboard.png`, `html_report.png`
 - `pytest.log`, `scan_*.log`, `audit_*.jsonl`

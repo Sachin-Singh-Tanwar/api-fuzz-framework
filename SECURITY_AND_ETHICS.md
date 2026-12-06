@@ -1,4 +1,4 @@
-# Security and Ethics — API Security Testing & Intelligent Fuzzing Framework
+# Security and Ethics - API Security Testing & Intelligent Fuzzing Framework
 
 **Document version:** 1.0.0  
 **Applies to:** local lab, reference test environment, authorization-gated hosted console, static evidence dashboard, report and presentation.
@@ -99,7 +99,7 @@ These controls reduce load and keep generated traffic bounded.
 ## 6. Finding lifecycle
 
 ```text
-Authorized target → Generated request → Execution → Observation → Rule match → Finding(needs_review)
+Authorized target -> Generated request -> Execution -> Observation -> Rule match -> Finding(needs_review)
 ```
 
 An automated rule never marks a finding as confirmed. Severity and confidence are prioritization aids, not proof of exploitability. Human review must confirm impact, reproducibility and scope before any remediation claim is made.
@@ -115,7 +115,7 @@ Two planted defects are intentionally not detected:
 | VL-12 | Undocumented endpoint is absent from the OpenAPI contract; a contract-driven generator cannot create a case for it. |
 | VL-13 | Negative price is a business-rule violation that looks structurally valid; no domain constraint exists in the schema. |
 
-They are reported honestly in the evidence and final report. Hiding them would overstate the framework’s capability.
+They are reported honestly in the evidence and final report. Hiding them would overstate the framework's capability.
 
 ---
 

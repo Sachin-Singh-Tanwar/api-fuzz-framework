@@ -1,4 +1,4 @@
-# Deployment Guide — API Security Testing & Intelligent Fuzzing Framework
+# Deployment Guide - API Security Testing & Intelligent Fuzzing Framework
 
 **Document version:** 1.0.0  
 **Audience:** team members, evaluators, maintainers  
@@ -27,18 +27,18 @@ The dashboard, reference environment and console are separate Vercel projects. T
 
 ```text
 Browser
-  ├── Evidence dashboard (static HTML/CSS/JS)
-  ├── Four managed test environments (FastAPI on Vercel serverless)
-  └── Live fuzzer console (FastAPI on Vercel serverless)
-        ├── select managed environment → scan by target_id
-        ├── scan by target_id → verified-origin guard
-        └── app.pipeline.run_scan()
-              ├── OpenAPI parser
-              ├── baseline + mutation generation
-              ├── feedback-driven ordering
-              ├── rate-limited HTTPX executor
-              ├── analyzer + rulebook
-              └── temporary DB + HTML report
+  |-- Evidence dashboard (static HTML/CSS/JS)
+  |-- Four managed test environments (FastAPI on Vercel serverless)
+  `-- Live fuzzer console (FastAPI on Vercel serverless)
+        |-- select managed environment -> scan by target_id
+        |-- scan by target_id -> verified-origin guard
+        `-- app.pipeline.run_scan()
+              |-- OpenAPI parser
+              |-- baseline + mutation generation
+              |-- feedback-driven ordering
+              |-- rate-limited HTTPX executor
+              |-- analyzer + rulebook
+              `-- temporary DB + HTML report
 ```
 
 `/scan` does not accept a raw target URL. Four managed targets are pre-authorized: `ref-primary`, `range-access-control`, `range-input-handling` and `range-data-exposure`. Custom targets and practice ranges become authorized only after a published ownership proof is verified. Console state is a private Vercel Blob JSON document with ETag optimistic concurrency; a local JSON file fallback exists only for tests.
@@ -141,16 +141,16 @@ Current status: hosted console deployment is `READY` and aliased, dashboard depl
 Run all of the following:
 
 ```text
-GET  https://api-fuzz-evidence-dashboard.vercel.app/          → 200
-GET  https://api-fuzz-demo-lab.vercel.app/health              → 200
-GET  https://api-fuzz-demo-lab.vercel.app/openapi.json        → 10 paths / 11 operations
-GET  https://api-fuzz-demo-lab.vercel.app/docs                → 200
-GET  https://api-fuzz-console.vercel.app/health               → 200
-GET  https://api-fuzz-console.vercel.app/managed-environments → four project-owned targets
-GET  https://api-fuzz-console.vercel.app/practice-targets     → curated self-host-only catalog
-GET  https://api-fuzz-console.vercel.app/targets              → includes ref-primary; no proof values
-POST https://api-fuzz-console.vercel.app/scan                 → 200 with real executed count
-GET  https://api-fuzz-console.vercel.app/live-data            → persisted runs and findings; no proof values
+GET  https://api-fuzz-evidence-dashboard.vercel.app/          -> 200
+GET  https://api-fuzz-demo-lab.vercel.app/health              -> 200
+GET  https://api-fuzz-demo-lab.vercel.app/openapi.json        -> 10 paths / 11 operations
+GET  https://api-fuzz-demo-lab.vercel.app/docs                -> 200
+GET  https://api-fuzz-console.vercel.app/health               -> 200
+GET  https://api-fuzz-console.vercel.app/managed-environments -> four project-owned targets
+GET  https://api-fuzz-console.vercel.app/practice-targets     -> curated self-host-only catalog
+GET  https://api-fuzz-console.vercel.app/targets              -> includes ref-primary; no proof values
+POST https://api-fuzz-console.vercel.app/scan                 -> 200 with real executed count
+GET  https://api-fuzz-console.vercel.app/live-data            -> persisted runs and findings; no proof values
 ```
 
 The console `/scan` request body is:

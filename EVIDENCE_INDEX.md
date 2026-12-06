@@ -1,4 +1,4 @@
-# Evidence Index â€” API Security Testing & Intelligent Fuzzing Framework
+# Evidence Index - API Security Testing & Intelligent Fuzzing Framework
 
 **Version:** 1.0.0  
 **Purpose:** map every submitted artefact to the claim it supports.
@@ -125,6 +125,8 @@ If a scan database changes:
 1. refresh metrics JSON,
 2. export evidence with SHA-256 manifest,
 3. regenerate the static dashboard,
-4. regenerate the public dashboard.6. rerun tests and refresh `pytest.log`.
+4. regenerate `Final_Report.docx`,
+5. regenerate `Presentation.pptx`,
+6. rerun tests and refresh `pytest.log`.
 
 This order prevents inconsistent numbers across submission artefacts.

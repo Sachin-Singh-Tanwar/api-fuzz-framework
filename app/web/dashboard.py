@@ -37,9 +37,9 @@ th{background:#eaf0f7}.critical{background:#ffd6d6}.high{background:#ffe3e3}
 .medium{background:#fff3d6}.low{background:#e8f5e9}.info{background:#eef3f9}
 .note{color:#607080;font-size:13px;margin-bottom:14px}
 </style></head><body>
-<h1>API Security Testing &amp; Intelligent Fuzzing — Dashboard</h1>
-<div class="sub">Latest authorized local-lab scan · generated from SQLite evidence</div>
-<div class="note">Mode: {{ mode }} · Target: {{ target }} · Findings remain needs_review. All credential values are masked.</div>
+<h1>API Security Testing &amp; Intelligent Fuzzing - Dashboard</h1>
+<div class="sub">Latest authorized local-lab scan - generated from SQLite evidence</div>
+<div class="note">Mode: {{ mode }} - Target: {{ target }} - Findings remain needs_review. All credential values are masked.</div>
 <div class="cards">
 <div class="card">Endpoints<b>{{ endpoints }}</b></div>
 <div class="card">Test cases<b>{{ cases }}</b></div>
@@ -80,7 +80,7 @@ def index():
     project = s.scalar(select(Project).order_by(Project.id.desc()).limit(1))
     if not project:
         s.close()
-        return "<h1>No scan data yet — run a scan first.</h1>"
+        return "<h1>No scan data yet - run a scan first.</h1>"
 
     run = s.scalar(select(TestRun).order_by(TestRun.id.desc()).limit(1))
     counters = {

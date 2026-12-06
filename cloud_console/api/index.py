@@ -333,8 +333,8 @@ def public_snapshot(run_id: str | None = None) -> dict:
         {
             "id": row.get("id"),
             "label": (
-                f"{row.get('target_label', 'Target')} · "
-                f"{row.get('duration_preset', 'scan')} · {row.get('finished_at', '')}"
+                f"{row.get('target_label', 'Target')} - "
+                f"{row.get('duration_preset', 'scan')} - {row.get('finished_at', '')}"
             ),
         }
         for row in reversed(all_runs)
@@ -374,7 +374,7 @@ def public_snapshot(run_id: str | None = None) -> dict:
 SETUP_HTML = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flow-B setup · API Security Testing &amp; Intelligent Fuzzing Framework</title>
+<title>Flow-B setup - API Security Testing &amp; Intelligent Fuzzing Framework</title>
 <style>
 :root{--ink:#12202f;--ink-2:#3f5267;--muted:#718298;--line:#d9e2ec;--bg:#f4f7fa;--navy:#102a43;--teal:#0f766e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
@@ -388,7 +388,7 @@ pre{padding:14px;overflow:auto;white-space:pre-wrap}.note{background:#fff8e6;bor
 </style></head><body>
 <div class="topbar"><div class="wrap"><strong>API Security Testing &amp; Intelligent Fuzzing Framework</strong></div></div>
 <main class="wrap">
-  <span class="pill">Flow-B · self-hosted range</span>
+  <span class="pill">Flow-B - self-hosted range</span>
   <h1>Test a vulnerable API you host yourself</h1>
   <p class="muted">The console never accepts an arbitrary URL for scanning. You register an origin you control, publish a one-time ownership proof, and only then can a run start. Public hosted instances are not authorized targets.</p>
   <section class="panel" style="margin-top:22px">
@@ -416,7 +416,7 @@ cloudflared tunnel run --hostname vampi.yourdomain.com http://127.0.0.1:5000</pr
     </ol>
     <p class="note">Well-known alternative: instead of DNS, choose <code>well-known</code> and serve the proof value at <code>https://your-origin/.well-known/api-fuzz-ownership.txt</code> through a reverse proxy such as Caddy or nginx. Only scan origins you own or are explicitly authorized to test.</p>
   </section>
-  <p class="muted" style="margin-top:18px"><a href="/">← Back to console</a></p>
+  <p class="muted" style="margin-top:18px"><a href="/"><- Back to console</a></p>
 </main></body></html>""".replace("__DASHBOARD__", DASHBOARD_URL)
 
 
@@ -515,9 +515,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
     <h1>Pick a target. Run a scan. Review the evidence.</h1>
     <p class="lede">Four project-owned environments are ready to scan immediately.</p>
     <div class="factline">
-      <div class="fact"><span>Authorized targets</span><strong id="fact-targets">—</strong></div>
-      <div class="fact"><span>Recorded runs</span><strong id="fact-runs">—</strong></div>
-      <div class="fact"><span>Findings</span><strong id="fact-findings">—</strong></div>
+      <div class="fact"><span>Authorized targets</span><strong id="fact-targets">-</strong></div>
+      <div class="fact"><span>Recorded runs</span><strong id="fact-runs">-</strong></div>
+      <div class="fact"><span>Findings</span><strong id="fact-findings">-</strong></div>
       <div class="fact"><span>Review state</span><strong>manual</strong></div>
     </div>
   </div>
@@ -532,7 +532,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
 </div></div>
 <main class="wrap">
   <section id="environments">
-    <div class="section-head"><h2 class="section">Managed test environments</h2><span class="muted">Pre-authorized · no setup needed</span></div>
+    <div class="section-head"><h2 class="section">Managed test environments</h2><span class="muted">Pre-authorized - no setup needed</span></div>
     <p class="muted" style="margin-bottom:14px">Choose an environment, click <strong>Select and scan</strong>, then press <strong>Start authorized scan</strong>.</p>
     <div id="environmentCards" class="catalog-grid"></div>
   </section>
@@ -553,7 +553,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
   </section>
 
   <details id="advanced">
-    <summary style="cursor:pointer;font-weight:650;margin-bottom:14px">Advanced — register an origin you control (well-known file or DNS TXT proof)</summary>
+    <summary style="cursor:pointer;font-weight:650;margin-bottom:14px">Advanced - register an origin you control (well-known file or DNS TXT proof)</summary>
     <p class="muted" style="margin:10px 0 14px">For a range you host yourself. See the <a href="/setup">self-hosted setup guide</a> for Docker, HTTPS tunnel and DNS proof steps. No third-party hosted instance is accepted.</p>
   <section id="targets" class="grid-2">
     <div class="panel">
@@ -586,10 +586,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
   </details>
 
   <section id="workspace" class="panel">
-    <div class="section-head"><h2 class="section">Run a scan</h2><span class="muted">Real pipeline · time-limited · per-target rate cap</span></div>
+    <div class="section-head"><h2 class="section">Run a scan</h2><span class="muted">Real pipeline - time-limited - per-target rate cap</span></div>
     <form id="scanForm" class="grid-3">
       <div><label for="target_id">Authorized target</label><select id="target_id"></select></div>
-      <div><label for="duration_preset">Scan time</label><select id="duration_preset"><option value="basic">Basic · 30s</option><option value="normal" selected>Normal · 60s</option><option value="advanced">Advanced · 120s</option></select></div>
+      <div><label for="duration_preset">Scan time</label><select id="duration_preset"><option value="basic">Basic - 30s</option><option value="normal" selected>Normal - 60s</option><option value="advanced">Advanced - 120s</option></select></div>
       <div><label for="mode">Fuzzing mode</label><select id="mode"><option value="random">Random</option><option value="spec-aware">Spec-aware</option><option value="feedback-driven" selected>Feedback-driven</option></select></div>
       <div class="actions" style="grid-column:1/-1"><button id="runBtn" type="submit">Start authorized scan</button></div>
     </form>
@@ -598,7 +598,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;paddin
   </section>
 
   <section id="evidence" class="panel">
-    <div class="section-head"><h2 class="section">Live evidence</h2><span class="muted">One scan at a time · auto-refresh 5s</span></div>
+    <div class="section-head"><h2 class="section">Live evidence</h2><span class="muted">One scan at a time - auto-refresh 5s</span></div>
     <p style="margin:0 0 12px"><button type="button" class="secondary" id="refreshEvidence">Refresh now</button></p>
     <p class="muted" style="margin:0 0 12px"><label for="evidenceRun">Scan</label> <select id="evidenceRun" style="margin-left:8px"><option value="">Latest scan</option></select></p>
     <table><thead><tr><th>Run</th><th>Target</th><th>Mode</th><th>Executed</th><th>Findings</th><th>Duration</th><th>State</th></tr></thead><tbody id="runRows"></tbody></table>
@@ -628,7 +628,7 @@ function renderEnvironments(items){
   document.getElementById('environmentCards').innerHTML=items.map(e=>`<article class="catalog-card">
     <h3>${esc(e.label)}</h3>
     <p>${esc(e.focus)}</p>
-    <p class="muted">${esc((e.vulnerability_classes||[]).join(' · '))}</p>
+    <p class="muted">${esc((e.vulnerability_classes||[]).join(' - '))}</p>
     <div class="catalog-links"><a href="${esc(e.base_url)}" target="_blank" rel="noreferrer">Target</a><a href="${esc(e.base_url)}/openapi.json" target="_blank" rel="noreferrer">Contract</a></div>
     <div class="catalog-meta"><button type="button" data-env="${esc(e.id)}">Select and scan</button><code>${esc(e.host)}</code></div>
   </article>`).join('');
@@ -671,7 +671,7 @@ document.getElementById('extConfigureBtn').addEventListener('click',async()=>{
     const paths=document.getElementById('ext_paths').value.split('\\n').map(s=>s.trim()).filter(Boolean);
     const body={target_id:document.getElementById('ext_target').value,exact_host:document.getElementById('ext_host').value.trim(),seed_paths:paths,attestation:document.getElementById('ext_attestation').value.trim()};
     const d=await api('/external-targets/configure',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    err.style.color='var(--green)';err.textContent=`${d.target.label} ready · ${d.path_count} paths`;setTimeout(()=>{err.style.color='';},5000);
+    err.style.color='var(--green)';err.textContent=`${d.target.label} ready - ${d.path_count} paths`;setTimeout(()=>{err.style.color='';},5000);
     await loadExternal();await refresh();
   }catch(ex){err.textContent=ex.message;}
 });
@@ -689,7 +689,7 @@ async function refresh(runId){
   evidenceSelect.value=selected||'';
   document.getElementById('targetRows').innerHTML=data.targets.length?data.targets.map(t=>`<tr><td><strong>${esc(t.label)}</strong></td><td><code>${esc(t.is_external ? 'alias-only' : `${t.host}:${t.port}`)}</code></td><td>${statusPill(t.status)}</td><td>${esc(t.proof_method)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No targets registered.</td></tr>';
   const select=document.getElementById('target_id');const previous=select.value;
-  select.innerHTML=data.targets.filter(t=>t.status==='authorized').map(t=>`<option value="${esc(t.id)}">${esc(t.label)} · ${esc(t.is_external ? 'public-scope' : t.host)} · ${esc(t.rps || 10)} rps</option>`).join('');
+  select.innerHTML=data.targets.filter(t=>t.status==='authorized').map(t=>`<option value="${esc(t.id)}">${esc(t.label)} - ${esc(t.is_external ? 'public-scope' : t.host)} - ${esc(t.rps || 10)} rps</option>`).join('');
   if(previous&&[...select.options].some(o=>o.value===previous))select.value=previous;
   document.getElementById('runRows').innerHTML=data.runs.length?data.runs.slice().reverse().map(r=>`<tr><td><code>${esc(r.id)}</code></td><td>${esc(r.target_label)}</td><td>${esc(r.duration_preset || r.mode)}</td><td>${esc(r.executed)}</td><td>${esc(r.finding_count)}</td><td>${esc(r.duration_ms)} ms</td><td><span class="pill ok">${esc(r.status)}</span></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No scans recorded yet.</td></tr>';
   document.getElementById('findingRows').innerHTML=data.findings.length?data.findings.slice().reverse().map(f=>`<tr><td><code>${esc(f.run_id)}</code></td><td>${esc(f.rule_id)}</td><td>${esc(f.endpoint)}</td><td>${sevPill(f.severity)}</td><td>${esc(f.confidence)}</td><td>${esc(f.status)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No classified observations yet.</td></tr>';
@@ -700,7 +700,7 @@ async function refresh(runId){
   window.__reqPage = Math.min(window.__reqPage, pages);
   const start = (window.__reqPage - 1) * per;
   const shown = reqRows.slice(start, start + per);
-  document.getElementById('requestPageInfo').textContent = reqRows.length ? `Showing ${start + 1}-${start + shown.length} of ${reqRows.length} requests · page ${window.__reqPage}/${pages}` : 'No requests recorded for this scan yet.';
+  document.getElementById('requestPageInfo').textContent = reqRows.length ? `Showing ${start + 1}-${start + shown.length} of ${reqRows.length} requests - page ${window.__reqPage}/${pages}` : 'No requests recorded for this scan yet.';
   document.getElementById('requestRows').innerHTML = shown.length ? shown.map(r=>`<tr><td>${esc(r.sequence)}</td><td>${esc(r.at)}</td><td><code>${esc(r.method)}</code></td><td><code>${esc(r.path)}</code></td><td>${esc(r.test_id)}</td><td>${esc(r.status_code ?? r.error ?? '')}</td><td>${esc(r.observations)}</td></tr>`).join('') : '<tr><td colspan="7" class="empty">No requests recorded for this scan yet.</td></tr>';
 }
 document.getElementById('evidenceRun').addEventListener('change',()=>{window.__reqPage=1;refresh();});
@@ -730,7 +730,7 @@ document.getElementById('verifyBtn').addEventListener('click',async()=>{
 });
 document.getElementById('scanForm').addEventListener('submit',async(e)=>{
   e.preventDefault();const err=document.getElementById('scanError'),out=document.getElementById('scanResult'),btn=document.getElementById('runBtn');
-  err.textContent='';out.innerHTML='';btn.disabled=true;btn.textContent='Running…';
+  err.textContent='';out.innerHTML='';btn.disabled=true;btn.textContent='Running...';
   try{
     const body={target_id:document.getElementById('target_id').value,duration_preset:document.getElementById('duration_preset').value,mode:document.getElementById('mode').value};
     const d=await api('/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -738,7 +738,7 @@ document.getElementById('scanForm').addEventListener('submit',async(e)=>{
       <table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
       <tr><td>Scope policy</td><td><code>${esc(d.scope_policy)}</code></td></tr>
       <tr><td>Origin</td><td><code>${esc(d.allowed)}</code></td></tr>
-      <tr><td>Scan time</td><td>${esc(d.duration_preset)} · ${esc(d.time_limit_s)}s · ${esc(d.rps)} rps</td></tr>
+      <tr><td>Scan time</td><td>${esc(d.duration_preset)} - ${esc(d.time_limit_s)}s - ${esc(d.rps)} rps</td></tr>
       <tr><td>Endpoints</td><td>${esc(d.endpoints)}</td></tr>
       <tr><td>Severity</td><td>${esc(Object.entries(d.severity).map(([k,v])=>k+': '+v).join(', ')||'none')}</td></tr>
       <tr><td>Duration</td><td>${esc(d.duration_ms)} ms</td></tr>
@@ -753,7 +753,7 @@ setInterval(()=>{if(!document.hidden)refresh();},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 loadEnvironments().catch(e=>{document.getElementById('environmentCards').innerHTML=`<p class="error">${esc(e.message)}</p>`;});
 loadExternal().catch(e=>{document.getElementById('extError').textContent=e.message;});
-refresh().catch(e=>{document.getElementById('fact-targets').textContent='—';document.getElementById('scanError').textContent=e.message;});
+refresh().catch(e=>{document.getElementById('fact-targets').textContent='-';document.getElementById('scanError').textContent=e.message;});
 </script>
 </body></html>""".replace("__DASHBOARD__", DASHBOARD_URL).replace(
     "__RPS__", str(int(RATE_LIMIT_RPS))

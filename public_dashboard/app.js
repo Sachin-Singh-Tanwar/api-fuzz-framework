@@ -38,12 +38,12 @@ async function loadLive(runId) {
     const start = (window.__reqPage - 1) * per;
     const shown = reqRows.slice(start, start + per);
     document.getElementById("requestPageInfo").textContent = reqRows.length
-      ? `Showing ${start + 1}-${start + shown.length} of ${reqRows.length} requests · page ${window.__reqPage}/${pages}`
+      ? `Showing ${start + 1}-${start + shown.length} of ${reqRows.length} requests - page ${window.__reqPage}/${pages}`
       : "No requests recorded for this scan yet.";
     document.getElementById("live-requests").innerHTML = shown.length
       ? shown.map((r) => `<tr>${cell(r.sequence)}${cell(r.at)}${cell(r.method)}${cell(r.path)}${cell(r.test_id)}${cell(r.status_code ?? r.error ?? "")}${cell(r.observations)}</tr>`).join("")
       : '<tr><td colspan="7" class="muted">No requests recorded for this scan yet.</td></tr>';
-    status.textContent = `Updated ${live.generated_at} · one scan at a time`;
+    status.textContent = `Updated ${live.generated_at} - one scan at a time`;
   } catch (error) {
     status.textContent = "Live records are temporarily unavailable.";
     document.getElementById("live-cards").innerHTML = "";
