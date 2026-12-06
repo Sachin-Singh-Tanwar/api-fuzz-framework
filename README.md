@@ -1,5 +1,6 @@
 # API Security Testing & Intelligent Fuzzing Framework
 
+MINOR PROJECT — B.Tech VII Semester, Specialization: Cyber Security, Department of Computer Science & Engineering, Poornima University, Jaipur.
 
 This repository contains a complete, runnable framework that:
 
@@ -35,6 +36,7 @@ The hosted console publishes four project-owned environments ready for scanning 
 | Document | Purpose |
 |---|---|
 | [USER_GUIDE.md](USER_GUIDE.md) | Five-minute walkthrough and result interpretation |
+| [TEAM_GUIDE.md](TEAM_GUIDE.md) | Ownership, synopsis mapping and maintenance |
 | [PROJECT_INDEX.md](PROJECT_INDEX.md) | Framework-local index of docs, hosted flow and evidence |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Hosted architecture and redeployment |
 | [API_REFERENCE.md](API_REFERENCE.md) | Hosted, CLI and dashboard contracts |
@@ -42,8 +44,23 @@ The hosted console publishes four project-owned environments ready for scanning 
 | [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) | Health checks, incidents and evidence refresh |
 | [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) | Evidence-to-claim mapping |
 | [RELEASE_NOTES.md](RELEASE_NOTES.md) | Final release summary |
+| [LaTeX / Overleaf source](../latex/README.md) | Optional PDF export path for the report and slides |
+| [LaTeX archive](../LaTeX_Overleaf_Source.zip) | Uploadable Overleaf project |
 
-Project index: [PROJECT_INDEX.md](PROJECT_INDEX.md).
+Parent folder index: [PROJECT_INDEX.md](../PROJECT_INDEX.md). The canonical submission files `Final_Report.docx` and `Presentation.pptx`, the `latex/` source folder and the Overleaf archive live in that parent folder.
+
+---
+
+## Team
+
+| Member | Roll No. | Contribution |
+|---|---|---|
+| Sachin Singh Tanwar | 2023/15588 | Integration, CLI, auth, safety; abstract, conclusion, proofread |
+| Yash Agarwal | 2023/13763 | Parser, model, baselines, mutations; introduction, literature |
+| Ashwani Kanwadiya | 2023/15362 | Fuzzing, executor, analyzer, lab; design, methodology |
+| Vikash Sharma | 2023/15880 | Database, reports, dashboard, tests; results, presentation |
+
+Guide: Ms. Himani Rajpurohit, Associate Professor, Department of Computer Science & Engineering, Poornima University, Jaipur.
 
 ---
 
@@ -123,6 +140,9 @@ python -m pytest -q
 | `python -m app.cli export ...` | Export masked findings and a SHA-256 manifest |
 | `python docs/generate_figures.py` | Regenerate diagrams in `docs/figures/` |
 | `python docs/generate_public_dashboard.py` | Regenerate `public_dashboard/` |
+| `python docs/generate_report.py` | Regenerate `Final_Report.docx` in the parent folder |
+| `python docs/generate_presentation.py` | Regenerate `Presentation.pptx` in the parent folder |
+| `python docs/generate_latex.py` | Regenerate `latex/` and `LaTeX_Overleaf_Source.zip` from the Office files |
 | `python evidence/refresh_evidence_json.py` | Refresh all metrics JSON files from scan databases |
 
 ---
@@ -131,34 +151,35 @@ python -m pytest -q
 
 ```text
 api-fuzz-framework/
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ app/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ core/         config, domain, ScopeGuard, masking, audit events
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ spec/         OpenAPI loader and parser
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ modeling/     endpoint normalization
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ generation/   baseline + 9 mutation families
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ auth/         bearer profiles from environment variables
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ execution/    HTTPX client, limiter, signatures
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ fuzzing/      feedback scoring and case ordering
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ analysis/     rules, shared rulebook and OWASP/CWE classifier
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ db/           SQLAlchemy models and repositories
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ reporting/    HTML report, metrics and evidence export
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ web/          local dashboard
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ pipeline.py   end-to-end orchestration
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ cli.py        command line entry point
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ lab/
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ app.py        intentionally vulnerable local API
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ BUGS.md       13 planted bugs Ã¢â‚¬â€ ground truth
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ spec.json     generated OpenAPI document
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ cloud_lab/        hosted reference environment source
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ cloud_console/    hosted authorization-gated console source
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ public_dashboard/ static evidence dashboard source
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tests/            pytest suite
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ docs/             diagram/report/deck generators and figures
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ evidence/         databases, logs, metrics, screenshots and reports
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ README.md
+|-- app/
+|   |-- core/         config, domain, ScopeGuard, masking, audit events
+|   |-- spec/         OpenAPI loader and parser
+|   |-- modeling/     endpoint normalization
+|   |-- generation/   baseline + 9 mutation families
+|   |-- auth/         bearer profiles from environment variables
+|   |-- execution/    HTTPX client, limiter, signatures
+|   |-- fuzzing/      feedback scoring and case ordering
+|   |-- analysis/     rules, shared rulebook and OWASP/CWE classifier
+|   |-- db/           SQLAlchemy models and repositories
+|   |-- reporting/    HTML report, metrics and evidence export
+|   |-- web/          local dashboard
+|   |-- pipeline.py   end-to-end orchestration
+|   `-- cli.py        command line entry point
+|-- lab/
+|   |-- app.py        intentionally vulnerable local API
+|   |-- BUGS.md       13 planted bugs - ground truth
+|   `-- spec.json     generated OpenAPI document
+|-- cloud_lab/        hosted reference environment source
+|-- cloud_console/    hosted authorization-gated console source
+|-- public_dashboard/ static evidence dashboard source
+|-- tests/            pytest suite
+|-- docs/             diagram/report/deck generators and figures
+|-- evidence/         databases, logs, metrics, screenshots and reports
+`-- README.md
 ```
 
 The parent folder also contains the canonical Office deliverables, `PROJECT_INDEX.md`,
+`latex/` and `LaTeX_Overleaf_Source.zip`.
 
 ---
 
@@ -183,8 +204,8 @@ The parent folder also contains the canonical Office deliverables, `PROJECT_INDE
 
 The submitted `evidence/` folder contains real outputs from executed scans:
 
-- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` Ã¢â‚¬â€ full-budget scans
-- `early_*.db` Ã¢â‚¬â€ 30-request constrained-budget scans
+- `feedback_driven.db`, `scan_random.db`, `scan_spec_aware.db` — full-budget scans
+- `early_*.db` — 30-request constrained-budget scans
 - `metrics_*.json`, `mode_comparison.json`, `early_mode_comparison.json`
 - `security_report.html`, `dashboard.png`, `html_report.png`
 - `pytest.log`, `scan_*.log`, `audit_*.jsonl`
